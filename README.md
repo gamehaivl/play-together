@@ -1,38 +1,23 @@
-# GameHaiVL Play Together - GitHub Pages Static
+# GameHaiVL Play Together — GitHub Pages bản giống gốc
 
-Bộ code này được build lại từ file HTML WordPress/Flatsome gốc để chạy ổn định trên GitHub Pages.
+Bản này được dựng lại từ HTML WordPress/Flatsome gốc nhưng đã fix để chạy ổn trên GitHub Pages.
 
-## Cấu trúc
-
-```text
-.
-├── index.html
-├── 404.html
-├── robots.txt
-├── .nojekyll
-└── assets
-    ├── css/style.css
-    └── js/main.js
-```
-
-## Cách deploy lên GitHub Pages
+## Cách dùng
 
 1. Giải nén file ZIP.
-2. Upload toàn bộ file/thư mục bên trong lên repository GitHub.
-3. Vào **Settings → Pages**.
-4. Chọn **Deploy from a branch**.
-5. Chọn branch `main` và thư mục `/root`.
-6. Lưu lại rồi mở link GitHub Pages.
+2. Upload toàn bộ file trong thư mục này lên GitHub repository.
+3. Vào Settings → Pages → Deploy from branch → chọn branch `main` và thư mục `/root`.
+4. Mở link GitHub Pages sau khi deploy.
 
-## Các lỗi WordPress đã được xử lý
+## Bản này đã sửa gì?
 
-- Bỏ `wp-adminbar`, `wpDiscuz`, `admin-ajax.php`, script Flatsome động và script WordPress không chạy trên GitHub.
-- Fix toàn bộ ảnh `/wp-content/...` thành URL đầy đủ `https://gamehaivl.com/wp-content/...`.
-- Chuyển nút tải Ajax động thành CTA tĩnh trỏ về bài gốc để không lỗi CORS/backend.
-- Giữ meta SEO, Open Graph, Twitter Card, favicon và Schema JSON-LD.
-- Giữ nội dung bài viết, bảng thông tin APK, mục lục, FAQ, author box, game phổ biến/liên quan và sidebar.
-- Tối ưu CSS/JS local, không phụ thuộc WordPress runtime.
+- Giữ cấu trúc HTML gốc của Flatsome để giao diện giống bản gốc nhất.
+- Giữ CSS Flatsome/child theme từ `gamehaivl.com` để không vỡ layout.
+- Xóa WordPress admin bar, nút edit block, script runtime/plugin không chạy được trên GitHub.
+- Fix ảnh/icon `/wp-content/...` thành URL đầy đủ `https://gamehaivl.com/wp-content/...`.
+- Thêm JS tĩnh cho menu mobile, tab sidebar, nút tải và cuộn mượt.
+- Thêm `.nojekyll` để GitHub Pages không xử lý sai file.
 
-## Lưu ý
+## Lưu ý quan trọng
 
-Canonical hiện vẫn trỏ về bài gốc: `https://gamehaivl.com/play-together/` để tránh trùng lặp SEO khi deploy bản mirror lên GitHub Pages.
+Để giống bản gốc, file vẫn dùng CSS/ảnh từ domain `gamehaivl.com`. Nếu domain gốc chặn hotlink hoặc đổi đường dẫn ảnh/CSS thì cần tải assets về local.
